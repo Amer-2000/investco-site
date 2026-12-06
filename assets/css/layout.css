@@ -1,0 +1,219 @@
+/* Styles for the hero section, including layout, media, and slider controls. */
+.section-pad {
+    padding-top: clamp(4.5rem, 9vw, 8rem);
+    padding-bottom: clamp(4.5rem, 9vw, 8rem);
+}
+
+.hero-glow {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: -1;
+    height: 34rem;
+    background: radial-gradient(circle at 50% 0%, rgba(198, 161, 91, 0.2), transparent 62%);
+    pointer-events: none;
+}
+
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    padding-top: 7.5rem;
+    padding-bottom: 4.5rem;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+}
+
+.hero-media {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.75rem;
+    background: var(--surface-alt);
+    box-shadow: var(--shadow-soft);
+}
+
+.hero-media img,
+.hero-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-slider {
+    position: relative;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 900ms ease,
+        visibility 900ms ease;
+}
+
+.hero-slide.is-active {
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero-slide-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-slide-controls {
+    position: absolute;
+    z-index: 3;
+    inset-block-end: 0.9rem;
+    inset-inline-end: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hero-slide-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(247, 245, 238, 0.45);
+    border-radius: 999px;
+    background: rgba(8, 48, 31, 0.55);
+    color: var(--text-on-dark);
+    font-size: 0.85rem;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+        background 250ms ease,
+        border-color 250ms ease,
+        color 250ms ease;
+}
+
+.hero-slide-control:hover,
+.hero-slide-control:focus-visible {
+    border-color: var(--accent-color);
+    background: rgba(8, 48, 31, 0.8);
+    color: var(--accent-color);
+}
+
+.hero-slider-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgba(247, 245, 238, 0.45);
+    border-radius: 999px;
+    background: rgba(8, 48, 31, 0.55);
+    color: var(--text-on-dark);
+    font-size: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+        opacity 300ms ease,
+        background 250ms ease,
+        border-color 250ms ease,
+        color 250ms ease;
+}
+
+.hero-slider-prev {
+    left: 0.85rem;
+}
+
+.hero-slider-next {
+    right: 0.85rem;
+}
+
+.hero-slider:hover .hero-slider-nav,
+.hero-slider:focus-within .hero-slider-nav {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-slider-nav:hover,
+.hero-slider-nav:focus-visible {
+    border-color: var(--accent-color);
+    background: rgba(8, 48, 31, 0.8);
+    color: var(--accent-color);
+}
+
+@media (hover: none) {
+    .hero-slider-nav {
+        opacity: 0.9;
+        pointer-events: auto;
+    }
+}
+
+.hero-slider-dots {
+    position: absolute;
+    left: 50%;
+    z-index: 4;
+    inset-block-end: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    transform: translateX(-50%);
+}
+
+.hero-slider-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.hero-slider-dot::before {
+    content: "";
+    width: 0.62rem;
+    height: 0.62rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 999px;
+    background: rgba(247, 245, 238, 0.35);
+    box-shadow: 0 1px 6px rgba(8, 48, 31, 0.5);
+    transition:
+        background 250ms ease,
+        transform 250ms ease;
+}
+
+.hero-slider-dot.is-active::before {
+    background: var(--accent-color);
+    transform: scale(1.2);
+}
+
+.on-dark {
+    color: var(--text-on-dark);
+}
+
+.on-dark .section-title {
+    color: var(--text-on-dark);
+}
+
+.on-dark .section-lead {
+    color: var(--text-on-dark-muted);
+}

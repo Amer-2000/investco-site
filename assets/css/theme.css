@@ -1,0 +1,28 @@
+/* Theme tokens for the INVESTCO GROUP business conglomerate identity. */
+:root {
+    --primary-color: #0b3d2e;
+    --primary-hover: #13503c;
+    --secondary-color: #c6a15b;
+    --accent-color: #c6a15b;
+    --accent-hover: #b08f4e;
+    --gold-soft: rgba(198, 161, 91, 0.14);
+    --background-color: #f7f5ee;
+    --surface-color: #ffffff;
+    --surface-alt: #efece2;
+    --dark-bg: #0b3d2e;
+    --footer-bg: #08301f;
+    --text-color: #2e2e2e;
+    --text-muted: #6e6e6e;
+    --text-on-dark: #f7f5ee;
+    --text-on-dark-muted: rgba(247, 245, 238, 0.7);
+    --border-color: rgba(11, 61, 46, 0.14);
+    --glass-bg: rgba(247, 245, 238, 0.8);
+    --glass-border: rgba(198, 161, 91, 0.36);
+    --nav-bg: rgba(247, 245, 238, 0.82);
+    --field-bg: #ffffff;
+    --shadow-soft: 0 24px 70px rgba(11, 61, 46, 0.1);
+    --shadow-button: 0 16px 36px rgba(11, 61, 46, 0.22);
+    --font-heading: "Playfair Display", "Amiri", serif;
+    --font-body: "Inter", "Tajawal", sans-serif;
+    --font-logo: "Playfair Display", "Amiri", serif;
+}
