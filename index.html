@@ -42,6 +42,7 @@
         <link rel="stylesheet" href="assets/css/main.css" />
         <link rel="stylesheet" href="assets/css/components.css" />
         <link rel="stylesheet" href="assets/css/layout.css" />
+        <link rel="stylesheet" href="assets/css/refresh.css" />
     </head>
     <body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]">
         <header class="site-header fixed left-0 right-0 top-0 z-40">
@@ -98,7 +99,7 @@
                             ><a href="world-news.html" class="nav-dropdown-link" role="menuitem" data-i18n="nav.worldNews">أخبار العالم</a>
                         </div>
                     </div>
-                    <a href="index.html#faq" class="nav-link" data-i18n="nav.faq">FAQ</a
+                    <a href="index.html#faq" class="nav-link" data-i18n="nav.faq">الأسئلة الشائعة</a
                     ><button type="button" class="lang-btn lang-toggle" aria-label="تغيير اللغة" data-i18n-aria="header.langAria">
                         <i class="fa-solid fa-globe"></i><span data-i18n="header.langSwitch">English</span></button
                     ><a href="index.html#contact" class="btn-pill btn-gold btn-nav" data-i18n="nav.contact">تواصل معنا</a>
@@ -166,7 +167,7 @@
                             ><a href="world-news.html" class="nav-close-link menu-sub" data-i18n="nav.worldNews">أخبار العالم</a>
                         </div>
                     </div>
-                    <a href="index.html#faq" class="nav-close-link menu-link" data-i18n="nav.faq">FAQ</a
+                    <a href="index.html#faq" class="nav-close-link menu-link" data-i18n="nav.faq">الأسئلة الشائعة</a
                     ><a href="index.html#contact" class="nav-close-link menu-link" data-i18n="nav.contact">تواصل معنا</a>
                 </nav>
             </div>
@@ -190,8 +191,8 @@
                     </div>
                     <div class="hero-media hero-slider" id="heroSlider">
                         <div class="hero-slide is-active" data-hero-slide="" aria-hidden="false">
-                            <video class="hero-slide-media" autoplay="" muted="" playsinline="" preload="metadata">
-                                <source src="assets/video/normal_6b0cc4828e91c.mp4" type="video/mp4" />
+                            <video class="hero-slide-media" autoplay="" muted="" playsinline="" preload="metadata" poster="assets/img/hero-poster.jpg">
+                                <source src="assets/video/hero-720.mp4" type="video/mp4" />
                             </video>
                             <div class="hero-slide-controls">
                                 <button
@@ -270,7 +271,7 @@
                     </div>
                     <div class="sectors-grid mt-14">
                         <a href="sector-certification.html" class="sector-tile"
-                            ><span class="sector-tile-icon"><i class="fa-solid fa-certificate" aria-hidden="true"></i></span
+                            ><span class="sector-tile-media"><img src="assets/img/1200_6963e95531d17.jpg" alt="" loading="lazy" decoding="async" /></span><span class="sector-tile-icon"><i class="fa-solid fa-certificate" aria-hidden="true"></i></span
                             ><span class="sector-tile-wordmark" dir="ltr"
                                 ><span class="sector-tile-brand">Investco</span><span class="sector-tile-suffix">Cert</span></span
                             >
@@ -282,7 +283,7 @@
                                 ><span data-i18n="sector.learn">اعرف المزيد</span
                                 ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a
                         ><a href="sector-technology.html" class="sector-tile"
-                            ><span class="sector-tile-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span
+                            ><span class="sector-tile-media"><img src="assets/img/1200_695cd65498484.jpg" alt="" loading="lazy" decoding="async" /></span><span class="sector-tile-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span
                             ><span class="sector-tile-wordmark" dir="ltr"
                                 ><span class="sector-tile-brand">Investco</span><span class="sector-tile-suffix">Tech</span></span
                             >
@@ -294,7 +295,7 @@
                                 ><span data-i18n="sector.learn">اعرف المزيد</span
                                 ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a
                         ><a href="sector-marketing.html" class="sector-tile"
-                            ><span class="sector-tile-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span
+                            ><span class="sector-tile-media"><img src="assets/img/1200_69659a3e5df41.jpg" alt="" loading="lazy" decoding="async" /></span><span class="sector-tile-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span
                             ><span class="sector-tile-wordmark" dir="ltr"
                                 ><span class="sector-tile-brand">Investco</span><span class="sector-tile-suffix">Mark</span></span
                             >
@@ -306,7 +307,7 @@
                                 ><span data-i18n="sector.learn">اعرف المزيد</span
                                 ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a
                         ><a href="sector-trade.html" class="sector-tile"
-                            ><span class="sector-tile-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span
+                            ><span class="sector-tile-media"><img src="assets/img/1200_6963ee80d2511.jpg" alt="" loading="lazy" decoding="async" /></span><span class="sector-tile-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span
                             ><span class="sector-tile-wordmark" dir="ltr"
                                 ><span class="sector-tile-brand">Investco</span><span class="sector-tile-suffix">Trade</span></span
                             >
@@ -318,7 +319,7 @@
                                 ><span data-i18n="sector.learn">اعرف المزيد</span
                                 ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a
                         ><a href="sector-safety.html" class="sector-tile"
-                            ><span class="sector-tile-icon"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i></span
+                            ><span class="sector-tile-media"><img src="assets/img/1200_697a144f426c0.jpg" alt="" loading="lazy" decoding="async" /></span><span class="sector-tile-icon"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i></span
                             ><span class="sector-tile-wordmark" dir="ltr"
                                 ><span class="sector-tile-brand">Investco</span><span class="sector-tile-suffix">Safe</span></span
                             >
@@ -330,7 +331,7 @@
                                 ><span data-i18n="sector.learn">اعرف المزيد</span
                                 ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a
                         ><a href="sector-food.html" class="sector-tile"
-                            ><span class="sector-tile-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span
+                            ><span class="sector-tile-media"><img src="assets/img/1200_696076719d42a.jpg" alt="" loading="lazy" decoding="async" /></span><span class="sector-tile-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span
                             ><span class="sector-tile-wordmark" dir="ltr"
                                 ><span class="sector-tile-brand">Investco</span><span class="sector-tile-suffix">F&amp;B</span></span
                             >
@@ -403,7 +404,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="mt-14 grid grid-cols-1 gap-8 border-t border-[var(--border-color)] pt-10 sm:grid-cols-3">
+                    <div class="stats-row mt-14 grid gap-8 border-t border-[var(--border-color)] pt-10">
                         <div class="text-center">
                             <p class="stat-value">6</p>
                             <p class="stat-label" data-i18n="about.stat1.label">قطاعات متخصّصة</p>
@@ -979,7 +980,26 @@
                                         href="tel:+962795340107"
                                         dir="ltr"
                                         class="mt-0.5 inline-block text-[var(--text-on-dark)] transition-colors hover:text-[var(--accent-color)]"
-                                        >00962 79 534 0107</a
+                                        >+962 79 534 0107</a
+                                    >
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="contact-icon"><i class="fa-brands fa-whatsapp"></i></span>
+                                <div>
+                                    <p
+                                        class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent-color)]"
+                                        data-i18n="contact.whatsappLabel"
+                                    >
+                                        واتساب
+                                    </p>
+                                    <a
+                                        href="https://wa.me/962795340107"
+                                        target="_blank"
+                                        rel="noopener"
+                                        class="mt-0.5 inline-block text-[var(--text-on-dark)] transition-colors hover:text-[var(--accent-color)]"
+                                        data-i18n="contact.whatsappCta"
+                                        >راسلنا على واتساب</a
                                     >
                                 </div>
                             </div>
@@ -1081,7 +1101,7 @@
                             ><a href="index.html#sectors" class="footer-link" data-i18n="nav.sectors">مجالات عملنا</a
                             ><a href="investco-news.html" class="footer-link" data-i18n="nav.companyNews">أخبار Investco Group</a
                             ><a href="world-news.html" class="footer-link" data-i18n="nav.worldNews">أخبار العالم</a
-                            ><a href="index.html#faq" class="footer-link" data-i18n="nav.faq">FAQ</a
+                            ><a href="index.html#faq" class="footer-link" data-i18n="nav.faq">الأسئلة الشائعة</a
                             ><a href="index.html#contact" class="footer-link" data-i18n="nav.contact">تواصل معنا</a>
                         </div>
                     </div>
@@ -1091,6 +1111,12 @@
                             عمّان، المملكة الأردنية الهاشمية
                         </p>
                         <a href="mailto:info@investco-group.com" class="footer-link mt-3 inline-block text-sm">info@investco-group.com</a>
+                        <div class="mt-2"><a href="tel:+962795340107" dir="ltr" class="footer-link inline-block text-sm">+962 79 534 0107</a></div>
+                        <div class="footer-social mt-5">
+                            <a href="https://wa.me/962795340107" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a
+                            ><a href="mailto:info@investco-group.com" class="footer-social-link" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a
+                            ><a href="tel:+962795340107" class="footer-social-link" aria-label="Phone"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+                        </div>
                     </div>
                 </div>
                 <div
@@ -1102,9 +1128,12 @@
             </div>
         </footer>
 
+        <a href="https://wa.me/962795340107" target="_blank" rel="noopener" class="whatsapp-float" aria-label="تواصل معنا عبر واتساب" data-i18n-aria="whatsapp.float"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
         <script src="assets/js/i18n.js"></script>
         <script src="assets/js/i18n-sectors.js"></script>
         <script src="assets/js/app.js"></script>
+        <script src="assets/js/refresh.js"></script>
         <script src="assets/js/faq.js"></script>
         <script src="assets/js/hero-slider.js"></script>
     </body>

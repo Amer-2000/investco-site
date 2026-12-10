@@ -1,0 +1,1058 @@
+/* ==========================================================================
+   2026 refresh: bolder, more modern look and shorter pages.
+   Uses the original brand fonts (from theme.css); only restyles, never hides content.
+   ========================================================================== */
+
+:root {
+    --dark-bg: #072a1f;
+    --footer-bg: #051f17;
+    --primary-color: #0a3a2b;
+    --gold-strong: #d4ad62;
+    --shadow-soft: 0 20px 50px rgba(7, 42, 31, 0.12);
+}
+
+/* ---------- Type: heavier, larger ---------- */
+.section-title,
+.home-page .section-title {
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.hero-title,
+.hero-section .hero-title {
+    font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.section-lead {
+    font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+    line-height: 1.85;
+}
+
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(198, 161, 91, 0.45);
+    border-radius: 999px;
+    background: rgba(198, 161, 91, 0.1);
+    padding: 0.35rem 0.95rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.kicker::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--accent-color);
+}
+
+/* ---------- Buttons ---------- */
+.btn-pill {
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.btn-gold {
+    background: var(--gold-strong);
+    color: #062118;
+}
+
+/* ---------- Spacing: less empty space between sections ---------- */
+.section-pad {
+    padding-top: clamp(3.25rem, 6vw, 5.5rem);
+    padding-bottom: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+.section-pad .mt-14 {
+    margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* ---------- Home hero: dark, side by side on desktop ---------- */
+.home-page .hero-section {
+    background:
+        radial-gradient(circle at 85% 10%, rgba(198, 161, 91, 0.22), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(19, 80, 60, 0.9), transparent 55%),
+        var(--dark-bg);
+    color: var(--text-on-dark);
+    padding-top: 6.5rem;
+    padding-bottom: 3.5rem;
+}
+
+.home-page .hero-section .hero-title {
+    color: #fff;
+}
+
+.home-page .hero-section .section-lead {
+    color: var(--text-on-dark-muted);
+}
+
+.home-page .hero-section .btn-dark {
+    border: 1.5px solid rgba(247, 245, 238, 0.5);
+    background: transparent;
+    color: #fff;
+    box-shadow: none;
+}
+
+.home-page .hero-section .btn-dark:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.home-page .hero-grid {
+    gap: 2.25rem;
+}
+
+.home-page .hero-media {
+    border: 1px solid rgba(198, 161, 91, 0.35);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 1024px) {
+    .home-page .hero-section {
+        padding-top: 8rem;
+        padding-bottom: 5rem;
+    }
+
+    .home-page .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 3.5rem;
+    }
+
+    .home-page .hero-grid > .text-center {
+        text-align: start;
+    }
+
+    .home-page .hero-grid .section-lead {
+        margin-inline: 0;
+    }
+
+    .home-page .hero-grid .justify-center {
+        justify-content: flex-start;
+    }
+}
+
+/* ---------- Sector cards: full-photo cards ---------- */
+.sector-tile {
+    position: relative;
+    isolation: isolate;
+    justify-content: flex-end;
+    min-height: 22rem;
+    border: 0;
+    gap: 0.55rem;
+    background: var(--dark-bg);
+    color: #fff;
+}
+
+.sector-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to top,
+        rgba(5, 31, 23, 0.97) 0%,
+        rgba(5, 31, 23, 0.82) 42%,
+        rgba(5, 31, 23, 0.25) 75%,
+        rgba(5, 31, 23, 0.1) 100%
+    );
+    transition: opacity 300ms ease;
+}
+
+.sector-tile-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    margin: 0;
+    aspect-ratio: auto;
+}
+
+.sector-tile-media + .sector-tile-icon,
+.sector-tile-icon {
+    position: absolute;
+    top: var(--tile-pad);
+    inset-inline-start: var(--tile-pad);
+    margin: 0;
+    border: 1px solid rgba(198, 161, 91, 0.5);
+    background: rgba(5, 31, 23, 0.55);
+    color: var(--accent-color);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.sector-tile-brand {
+    color: #fff;
+}
+
+.sector-tile-title {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.sector-tile-desc {
+    color: rgba(247, 245, 238, 0.78);
+}
+
+.sector-tile-more {
+    margin-top: 0.25rem;
+    padding-top: 0.25rem;
+    color: var(--gold-strong);
+}
+
+.sector-tile:hover,
+.sector-tile:focus-visible {
+    box-shadow: 0 26px 60px rgba(7, 42, 31, 0.3);
+}
+
+/* Phones: sectors become a swipeable row instead of six stacked cards */
+@media (max-width: 639px) {
+    .sectors-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        gap: 0.9rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -1.25rem;
+        padding: 0.25rem 1.25rem 1rem;
+        scroll-padding-inline: 1.25rem;
+        scrollbar-width: none;
+    }
+
+    .sectors-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sector-tile {
+        min-height: 24rem;
+        scroll-snap-align: start;
+    }
+}
+
+/* ---------- About ---------- */
+.vm-card,
+.about-card {
+    border-radius: 1.5rem;
+}
+
+.vm-card h3,
+.about-card h3 {
+    font-weight: 700;
+}
+
+#about img.aspect-\[4\/3\] {
+    aspect-ratio: 16 / 10;
+}
+
+@media (max-width: 1023px) {
+    #about img.aspect-\[4\/3\] {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    border: 0 !important;
+    border-radius: 1.5rem;
+    background: var(--dark-bg);
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(0.75rem, 3vw, 2rem) !important;
+}
+
+.stats-row .stat-value {
+    color: var(--gold-strong);
+    font-family: var(--font-heading);
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.stats-row .stat-label {
+    color: var(--text-on-dark-muted);
+    font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+}
+
+/* ---------- Values: dark band, compact grid ---------- */
+#values {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(198, 161, 91, 0.16), transparent 45%),
+        var(--dark-bg);
+}
+
+#values .section-title {
+    color: #fff;
+}
+
+#values .value-item {
+    border-color: rgba(247, 245, 238, 0.12);
+    background: rgba(247, 245, 238, 0.05);
+}
+
+#values .value-item:hover {
+    border-color: rgba(198, 161, 91, 0.5);
+    background: rgba(247, 245, 238, 0.08);
+}
+
+#values .value-item h3 {
+    color: #fff !important;
+}
+
+#values .value-item p {
+    color: var(--text-on-dark-muted) !important;
+}
+
+#values .value-icon {
+    background: rgba(198, 161, 91, 0.16);
+    color: var(--gold-strong);
+}
+
+@media (max-width: 639px) {
+    #values .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.7rem;
+    }
+
+    #values .value-item {
+        flex-direction: column;
+        gap: 0.7rem;
+        padding: 1rem;
+    }
+
+    #values .value-item p {
+        margin-top: 0.3rem;
+        font-size: 0.8rem;
+        line-height: 1.6;
+    }
+}
+
+/* ---------- FAQ: tabs scroll sideways on phones ---------- */
+@media (max-width: 639px) {
+    .faq-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-inline: -1.25rem;
+        padding: 0.25rem 1.25rem 0.5rem;
+        scrollbar-width: none;
+    }
+
+    .faq-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .faq-tab {
+        flex: 0 0 auto;
+    }
+}
+
+/* ---------- Sector pages: tighter top section ---------- */
+main > section.relative.isolate:first-child {
+    padding-bottom: 2.5rem;
+}
+
+main > section.relative.isolate:first-child .mt-16 {
+    margin-top: 2.5rem;
+}
+
+main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
+    aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 640px) {
+    main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
+        aspect-ratio: 21 / 9;
+    }
+}
+
+/* ---------- Certification list: tabs (built by refresh.js) ---------- */
+.cert-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.cert-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--surface-color);
+    padding: 0.6rem 1.1rem;
+    color: var(--primary-color);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition:
+        background 250ms ease,
+        color 250ms ease,
+        border-color 250ms ease;
+}
+
+.cert-tab:hover {
+    border-color: var(--accent-color);
+}
+
+.cert-tab.is-active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.cert-tab-count {
+    border-radius: 999px;
+    background: rgba(198, 161, 91, 0.2);
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
+}
+
+.cert-tabs-ready {
+    display: block !important;
+    margin-top: 1.25rem !important;
+}
+
+.cert-tabs-ready > .cert-group {
+    display: none;
+}
+
+.cert-tabs-ready > .cert-group.is-active {
+    display: flex;
+}
+
+.cert-tabs-ready > .cert-group:hover {
+    transform: none;
+}
+
+@media (min-width: 768px) {
+    .cert-tabs-ready .cert-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+
+    .cert-tabs-ready .cert-item:nth-child(2) {
+        border-top: 0;
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 639px) {
+    .cert-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-inline: -1.25rem;
+        padding: 0.25rem 1.25rem 0.5rem;
+        scrollbar-width: none;
+    }
+
+    .cert-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cert-tab {
+        flex: 0 0 auto;
+    }
+}
+
+/* ---------- Roadmap: grid on large screens instead of one long column ---------- */
+@media (min-width: 900px) {
+    .roadmap-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .roadmap-step {
+        flex-direction: column;
+        gap: 0.9rem;
+    }
+
+    .roadmap-step:not(:last-child)::before {
+        display: none;
+    }
+
+    .roadmap-card {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* ---------- Footer: links in two columns on phones ---------- */
+@media (max-width: 639px) {
+    footer .grid.gap-2\.5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    footer .grid.gap-10 {
+        gap: 2rem;
+    }
+}
+
+/* ---------- Roadmap on phones: swipe through the steps ---------- */
+@media (max-width: 639px) {
+    .roadmap-list {
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        gap: 0.9rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -1.25rem;
+        padding: 0.25rem 1.25rem 1rem;
+        scrollbar-width: none;
+    }
+
+    .roadmap-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .roadmap-step {
+        flex-direction: column;
+        gap: 0.8rem;
+        scroll-snap-align: start;
+    }
+
+    .roadmap-step:not(:last-child)::before {
+        display: none;
+    }
+
+    .roadmap-card {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* ==========================================================================
+   Soft animations (only active when refresh.js runs and motion is allowed)
+   ========================================================================== */
+.anim-ready .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.anim-ready .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Cards keep their own hover lift once they have appeared */
+.anim-ready .reveal.is-visible.sector-tile:hover,
+.anim-ready .reveal.is-visible.sector-tile:focus-visible {
+    transform: translateY(-5px);
+    transition-delay: 0ms;
+}
+
+.anim-ready .reveal.is-visible.value-item,
+.anim-ready .reveal.is-visible.sector-tile,
+.anim-ready .reveal.is-visible.vm-card,
+.anim-ready .reveal.is-visible.about-card {
+    transition:
+        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 300ms ease,
+        border-color 300ms ease,
+        background 300ms ease;
+}
+
+/* Home hero eases in on page load */
+@keyframes soft-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.anim-ready .hero-section .kicker,
+.anim-ready .hero-section .hero-title,
+.anim-ready .hero-section .section-lead,
+.anim-ready .hero-section .text-center > .mt-9,
+.anim-ready .hero-section .hero-media {
+    animation: soft-rise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-ready .hero-section .hero-title {
+    animation-delay: 120ms;
+}
+
+.anim-ready .hero-section .section-lead {
+    animation-delay: 240ms;
+}
+
+.anim-ready .hero-section .text-center > .mt-9 {
+    animation-delay: 360ms;
+}
+
+.anim-ready .hero-section .hero-media {
+    animation-delay: 480ms;
+    animation-duration: 1300ms;
+}
+
+/* Tabs: the new panel fades in gently */
+@keyframes soft-fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.anim-ready .cert-tabs-ready > .cert-group.is-active,
+.anim-ready .faq-panel.is-active {
+    animation: soft-fade 450ms ease both;
+}
+
+.cert-tab,
+.faq-tab {
+    transition:
+        background 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease,
+        transform 300ms ease;
+}
+
+.cert-tab:hover,
+.faq-tab:hover {
+    transform: translateY(-2px);
+}
+
+/* Sector photos drift slowly on hover */
+.sector-tile-media img {
+    transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sector-tile:hover .sector-tile-media img,
+.sector-tile:focus-visible .sector-tile-media img {
+    transform: scale(1.07);
+}
+
+/* Buttons: gentle lift */
+.btn-pill {
+    transition:
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 300ms ease,
+        background 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease;
+}
+
+.btn-pill:hover {
+    transform: translateY(-2px);
+}
+
+/* Header shadow once scrolled */
+.site-header {
+    transition:
+        box-shadow 400ms ease,
+        background 400ms ease;
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 10px 30px rgba(11, 61, 46, 0.08);
+}
+
+/* WhatsApp button: a soft breathing ring */
+@keyframes soft-ring {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45), 0 12px 30px rgba(11, 61, 46, 0.28);
+    }
+    70% {
+        box-shadow: 0 0 0 16px rgba(37, 211, 102, 0), 0 12px 30px rgba(11, 61, 46, 0.28);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 12px 30px rgba(11, 61, 46, 0.28);
+    }
+}
+
+.anim-ready .whatsapp-float {
+    animation: soft-ring 2.8s ease-out 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-float,
+    .btn-pill,
+    .sector-tile-media img {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
+   Richer animations (layer 2)
+   ========================================================================== */
+
+/* Gold reading-progress line under the header */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 60;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), var(--gold-strong), #f0d9a4);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: right;
+    pointer-events: none;
+}
+
+html[dir="ltr"] .scroll-progress {
+    transform-origin: left;
+}
+
+/* Hero: slow drifting gold light behind the content */
+@keyframes glow-drift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-6%, 8%, 0) scale(1.15);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.home-page .hero-section::before,
+.home-page .hero-section::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 999px;
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.home-page .hero-section::before {
+    top: -12%;
+    inset-inline-start: -8%;
+    width: 42vw;
+    height: 42vw;
+    max-width: 560px;
+    max-height: 560px;
+    background: rgba(198, 161, 91, 0.22);
+    animation: glow-drift 16s ease-in-out infinite;
+}
+
+.home-page .hero-section::after {
+    bottom: -20%;
+    inset-inline-end: -10%;
+    width: 36vw;
+    height: 36vw;
+    max-width: 480px;
+    max-height: 480px;
+    background: rgba(37, 120, 88, 0.35);
+    animation: glow-drift 20s ease-in-out infinite reverse;
+}
+
+/* Hero headline wipes in, kicker dot breathes */
+@keyframes wipe-in {
+    from {
+        clip-path: inset(0 0 100% 0);
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        clip-path: inset(0 0 -10% 0);
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.anim-ready .hero-section .hero-title {
+    animation: wipe-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+@keyframes dot-pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(198, 161, 91, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(198, 161, 91, 0);
+    }
+}
+
+.kicker::before {
+    animation: dot-pulse 2.4s ease-in-out infinite;
+}
+
+/* Hero video frame: gentle zoom-out on load */
+@keyframes media-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(20px);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+.anim-ready .hero-section .hero-media {
+    animation: media-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
+}
+
+/* Section titles: a short gold line draws itself under the heading */
+.anim-ready .section-title.reveal::after {
+    content: "";
+    display: block;
+    width: 3.25rem;
+    height: 3px;
+    margin-top: 1rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--accent-color), var(--gold-strong));
+    transform: scaleX(0);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 350ms);
+}
+
+.anim-ready .text-center .section-title.reveal::after {
+    margin-inline: auto;
+}
+
+.anim-ready .section-title.reveal.is-visible::after {
+    transform: scaleX(1);
+}
+
+/* Cards rise with a slight zoom and un-blur */
+.anim-ready .reveal.sector-tile,
+.anim-ready .reveal.value-item,
+.anim-ready .reveal.vm-card,
+.anim-ready .reveal.about-card,
+.anim-ready .reveal.roadmap-step,
+.anim-ready .reveal.news-card,
+.anim-ready .reveal.accred-point {
+    filter: blur(6px);
+    transform: translateY(30px) scale(0.96);
+}
+
+.anim-ready .reveal.is-visible.sector-tile,
+.anim-ready .reveal.is-visible.value-item,
+.anim-ready .reveal.is-visible.vm-card,
+.anim-ready .reveal.is-visible.about-card,
+.anim-ready .reveal.is-visible.roadmap-step,
+.anim-ready .reveal.is-visible.news-card,
+.anim-ready .reveal.is-visible.accred-point {
+    filter: none;
+    transform: none;
+    transition:
+        opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        filter 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        box-shadow 300ms ease,
+        border-color 300ms ease,
+        background 300ms ease;
+}
+
+/* Sector cards: soft 3D tilt toward the pointer (set by refresh.js) and a light sweep */
+.anim-ready .reveal.is-visible.sector-tile.is-tilting {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+    transition:
+        transform 200ms ease-out,
+        box-shadow 300ms ease;
+}
+
+.sector-tile-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.sector-tile:hover .sector-tile-media::after {
+    transform: translateX(120%);
+}
+
+.sector-tile-icon {
+    transition:
+        transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 300ms ease,
+        color 300ms ease;
+}
+
+.sector-tile:hover .sector-tile-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.sector-tile-more i {
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sector-tile:hover .sector-tile-more i {
+    transform: translateX(-5px);
+}
+
+html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
+    transform: scaleX(-1) translateX(-5px);
+}
+
+/* Photos reveal behind a sliding green curtain and settle from a slight zoom */
+.anim-ready .reveal-img {
+    position: relative;
+}
+
+.anim-ready .reveal-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, var(--dark-bg), var(--primary-color));
+    transform: scaleY(1);
+    transform-origin: top;
+    transition: transform 1200ms cubic-bezier(0.77, 0, 0.18, 1);
+    pointer-events: none;
+}
+
+.anim-ready .reveal-img.is-visible::after {
+    transform: scaleY(0);
+}
+
+.anim-ready .reveal-img img {
+    transform: scale(1.18);
+    transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-ready .reveal-img.is-visible img {
+    transform: scale(1.04) translateY(var(--parallax, 0px));
+}
+
+/* Values: icons bob on hover, cards glow */
+.value-icon {
+    transition:
+        transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 300ms ease,
+        color 300ms ease;
+}
+
+.value-item:hover .value-icon {
+    transform: translateY(-4px) rotate(-10deg) scale(1.08);
+}
+
+#values .value-item:hover {
+    box-shadow: 0 0 0 1px rgba(198, 161, 91, 0.35), 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark bands: very slow shifting light */
+@keyframes band-shift {
+    0%,
+    100% {
+        background-position: 0% 0%, 0 0;
+    }
+    50% {
+        background-position: 60% 40%, 0 0;
+    }
+}
+
+#values {
+    background-size: 160% 160%, auto;
+    animation: band-shift 18s ease-in-out infinite;
+}
+
+/* Stats glow when counting */
+.stats-row .stat-value {
+    transition: text-shadow 600ms ease;
+}
+
+.stats-row .stat-value.is-counting {
+    text-shadow: 0 0 24px rgba(212, 173, 98, 0.55);
+}
+
+/* Contact icons pop in */
+.anim-ready .reveal.contact-icon {
+    transform: scale(0.4);
+}
+
+.anim-ready .reveal.is-visible.contact-icon {
+    transform: none;
+    transition:
+        opacity 500ms ease var(--reveal-delay, 0ms),
+        transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--reveal-delay, 0ms);
+}
+
+/* Gold buttons: a light sweep on hover */
+.btn-pill {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+    transform: translateX(-130%);
+    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold:hover::after {
+    transform: translateX(130%);
+}
+
+/* Nav links: gold underline grows on hover */
+.nav-link {
+    position: relative;
+}
+
+.site-header .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-color);
+    transform: scaleX(0);
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* FAQ answers fade in as they open */
+.faq-answer p {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+        opacity 400ms ease,
+        transform 400ms ease;
+}
+
+.faq-item.is-open .faq-answer p {
+    opacity: 1;
+    transform: none;
+    transition-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .scroll-progress {
+        display: none;
+    }
+}
