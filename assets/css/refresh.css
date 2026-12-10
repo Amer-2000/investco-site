@@ -1056,3 +1056,329 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
         display: none;
     }
 }
+
+/* ==========================================================================
+   Phones: much less scrolling. Everything stays on the page; stacked cards
+   become swipe rows (with dots) and the contact form + footer get compact.
+   ========================================================================== */
+.swipe-dots,
+.to-top {
+    display: none;
+}
+
+@media (max-width: 639px) {
+    /* Tighter section rhythm */
+    .section-pad {
+        padding-top: 2.75rem;
+        padding-bottom: 2.75rem;
+    }
+
+    .section-pad .mt-14,
+    .section-pad .mt-12 {
+        margin-top: 1.6rem;
+    }
+
+    .section-lead {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    /* Hero buttons side by side instead of stacked */
+    main > section:first-child .mt-9.flex-col {
+        flex-direction: row;
+        margin-top: 1.5rem;
+    }
+
+    main > section:first-child .mt-9.flex-col .btn-pill {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-inline: 0.75rem;
+    }
+
+    main > section.relative.isolate:first-child {
+        padding-top: 5.5rem;
+    }
+
+    main > section.relative.isolate:first-child .mt-16 {
+        margin-top: 1.75rem;
+    }
+
+    /* Generic swipe rows (class added by refresh.js) */
+    .m-swipe {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        gap: 0.85rem !important;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        margin-inline: -1.25rem;
+        padding: 0.25rem 1.25rem 0.5rem;
+        scroll-padding-inline: 1.25rem;
+        scrollbar-width: none;
+    }
+
+    .accred-panel .m-swipe {
+        margin-inline: 0;
+        padding-inline: 0;
+        scroll-padding-inline: 0;
+    }
+
+    .m-swipe::-webkit-scrollbar {
+        display: none;
+    }
+
+    .m-swipe > * {
+        scroll-snap-align: start;
+        min-width: 0;
+        height: 100%;
+    }
+
+    .sectors-grid,
+    .roadmap-list {
+        padding-bottom: 0.5rem;
+    }
+
+    /* Dots under each swipe row */
+    .swipe-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.4rem;
+        margin-top: 0.6rem;
+    }
+
+    .swipe-dots span {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 999px;
+        background: rgba(11, 61, 46, 0.18);
+        transition:
+            width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+            background 350ms ease;
+    }
+
+    .swipe-dots span.is-active {
+        width: 1.4rem;
+        background: var(--accent-color);
+    }
+
+    .on-dark .swipe-dots span,
+    #values .swipe-dots span,
+    .accred-panel .swipe-dots span {
+        background: rgba(247, 245, 238, 0.25);
+    }
+
+    .on-dark .swipe-dots span.is-active,
+    .accred-panel .swipe-dots span.is-active {
+        background: var(--gold-strong);
+    }
+
+    /* Vision / mission and about cards a little tighter */
+    .vm-card,
+    .about-card {
+        padding: 1.25rem;
+    }
+
+    /* Contact: info in a compact grid, form fields paired */
+    #contact .mt-9.grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    #contact .mt-9.grid > :nth-child(-n + 2) {
+        grid-column: 1 / -1;
+    }
+
+    #contact .mt-9.grid .contact-icon {
+        width: 2.4rem;
+        height: 2.4rem;
+        flex: 0 0 auto;
+    }
+
+    #contact .mt-9.grid a,
+    #contact .mt-9.grid p {
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+    #contact .grid.gap-12 {
+        gap: 1.75rem;
+    }
+
+    .contact-card {
+        border-radius: 1.5rem;
+        padding: 1.15rem;
+    }
+
+    #contactForm .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    #contactForm .grid > :nth-child(n + 3) {
+        grid-column: 1 / -1;
+    }
+
+    #contactForm .form-label {
+        margin-bottom: 0.3rem;
+        font-size: 0.75rem;
+    }
+
+    #contactForm .field-input {
+        padding-block: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    #contactForm textarea.field-input {
+        min-height: 90px;
+    }
+
+    #contactForm .btn-pill.mt-6 {
+        margin-top: 1rem;
+    }
+
+    /* Footer: links as a compact wrapped row */
+    footer.pt-16 {
+        padding-top: 2.5rem;
+    }
+
+    footer .grid.gap-10 {
+        gap: 1.5rem;
+    }
+
+    footer .grid.gap-2\.5 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 1.1rem;
+        margin-top: 0.75rem;
+    }
+
+    footer .mt-5.max-w-md {
+        margin-top: 0.9rem;
+        font-size: 0.82rem;
+        line-height: 1.75;
+    }
+
+    footer .mt-12 {
+        margin-top: 1.75rem;
+        padding-top: 1.1rem;
+    }
+
+    footer .footer-social {
+        margin-top: 0.9rem;
+    }
+
+    /* News cards: image beside text instead of on top */
+    .news-card {
+        display: grid;
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+    }
+
+    .news-card-media {
+        height: 100%;
+        aspect-ratio: auto;
+    }
+
+    .news-card-media img {
+        height: 100%;
+    }
+
+    .news-card-body {
+        padding: 0.9rem 1rem;
+    }
+
+    /* Back-to-top button (shown by refresh.js after scrolling) */
+    .to-top {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.25rem;
+        z-index: 35;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid rgba(198, 161, 91, 0.5);
+        border-radius: 999px;
+        background: rgba(7, 42, 31, 0.88);
+        color: var(--gold-strong);
+        box-shadow: 0 10px 26px rgba(7, 42, 31, 0.3);
+        opacity: 0;
+        transform: translateY(16px) scale(0.8);
+        pointer-events: none;
+        transition:
+            opacity 350ms ease,
+            transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    html[dir="ltr"] .to-top {
+        right: auto;
+        left: 1.25rem;
+    }
+
+    .to-top.is-shown {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+    }
+}
+
+/* World news (cards load live): each topic becomes a swipe row on phones */
+@media (max-width: 639px) {
+    .grid:has(> .world-card) {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 84%;
+        gap: 0.85rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-inline: -1.25rem;
+        padding: 0.25rem 1.25rem 0.75rem;
+        scroll-padding-inline: 1.25rem;
+        scrollbar-width: none;
+    }
+
+    .grid:has(> .world-card)::-webkit-scrollbar {
+        display: none;
+    }
+
+    .grid:has(> .world-card) > .world-card {
+        scroll-snap-align: start;
+    }
+}
+
+@media (max-width: 639px) {
+    /* Vision / mission: icon above the text so the text uses the full width */
+    .vm-card {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .vm-card p {
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 639px) {
+    .m-swipe > .about-card,
+    .m-swipe > .accred-point {
+        flex-direction: column;
+        gap: 0.7rem;
+    }
+}
+
+@media (max-width: 639px) {
+    /* Swipe rows never push the page wider than the screen */
+    .m-swipe,
+    .sectors-grid,
+    .roadmap-list,
+    .grid:has(> .world-card) {
+        contain: inline-size;
+        min-width: 0;
+    }
+}

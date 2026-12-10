@@ -236,3 +236,96 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 })();
+
+
+/* Phones: turn stacked card groups into swipe rows with dots, nudge each row once
+   so visitors notice they can swipe, and add a back-to-top button. */
+document.addEventListener("DOMContentLoaded", function () {
+    var phone = window.matchMedia("(max-width: 639px)");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var cardTypes = [".about-card", ".sector-card", ".accred-point"];
+    var rows = [];
+    cardTypes.forEach(function (sel) {
+        document.querySelectorAll(sel).forEach(function (card) {
+            var parent = card.parentElement;
+            if (!parent || rows.indexOf(parent) !== -1) return;
+            var kids = Array.prototype.slice.call(parent.children);
+            var same = kids.filter(function (k) {
+                return k.matches(sel);
+            });
+            if (same.length >= 2 && same.length === kids.length) rows.push(parent);
+        });
+    });
+    rows.forEach(function (row) {
+        row.classList.add("m-swipe");
+    });
+    document.querySelectorAll(".sectors-grid, .roadmap-list").forEach(function (row) {
+        rows.push(row);
+    });
+
+    rows.forEach(function (row) {
+        var cards = Array.prototype.slice.call(row.children);
+        var dots = document.createElement("div");
+        dots.className = "swipe-dots";
+        dots.setAttribute("aria-hidden", "true");
+        cards.forEach(function () {
+            dots.appendChild(document.createElement("span"));
+        });
+        row.parentNode.insertBefore(dots, row.nextSibling);
+
+        function update() {
+            var box = row.getBoundingClientRect();
+            var center = box.left + box.width / 2;
+            var best = 0;
+            var bestDist = Infinity;
+            cards.forEach(function (c, i) {
+                var r = c.getBoundingClientRect();
+                var d = Math.abs(r.left + r.width / 2 - center);
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = i;
+                }
+            });
+            Array.prototype.forEach.call(dots.children, function (dot, i) {
+                dot.classList.toggle("is-active", i === best);
+            });
+        }
+        row.addEventListener("scroll", function () {
+            requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+
+        if (!reduce && "IntersectionObserver" in window) {
+            var nudged = false;
+            var io = new IntersectionObserver(function (entries) {
+                if (nudged || !entries[0].isIntersecting || !phone.matches) return;
+                if (row.scrollWidth <= row.clientWidth + 4) return;
+                nudged = true;
+                io.disconnect();
+                var dir = document.documentElement.dir === "rtl" ? -1 : 1;
+                setTimeout(function () {
+                    row.scrollBy({ left: 60 * dir, behavior: "smooth" });
+                    setTimeout(function () {
+                        row.scrollBy({ left: -60 * dir, behavior: "smooth" });
+                    }, 550);
+                }, 700);
+            }, { threshold: 0.6 });
+            io.observe(row);
+        }
+    });
+
+    /* Back to top */
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "to-top";
+    btn.setAttribute("aria-label", document.documentElement.lang === "en" ? "Back to top" : "العودة إلى الأعلى");
+    btn.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+    btn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    document.body.appendChild(btn);
+    window.addEventListener("scroll", function () {
+        btn.classList.toggle("is-shown", window.scrollY > window.innerHeight * 1.2);
+    }, { passive: true });
+});
